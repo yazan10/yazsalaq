@@ -1,0 +1,6 @@
+{
+  "name": "Yazan Portfolio",
+  "description": "Portfolio website for Yazan, software developer for mobile phone systems repair, founder of Taaleemona platform, restaurant management, marketing and facial recognition systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
