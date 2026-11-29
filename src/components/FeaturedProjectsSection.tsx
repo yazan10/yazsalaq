@@ -1,0 +1,84 @@
+import FadeIn from './FadeIn';
+import { useLanguage } from '../context/LanguageContext';
+
+const copy = {
+  ar: {
+    eyebrow: 'أعمالي ومنصاتي',
+    heading: 'مشاريعي',
+    intro: 'أفكار رقمية أعمل على تحويلها إلى منصات وتجارب عملية.',
+    projects: [
+      { number: '01', name: 'وسيطي', type: 'سوق رقمي للوساطة', description: 'منصة تجمع العملاء بالوسطاء المستقلين لطلب المنتجات من المتاجر المحلية والعالمية، واستقبال عروض الأسعار ومقارنتها بسهولة.' },
+      { number: '02', name: 'طاقة', type: 'منصة رقمية', description: 'مشروع رقمي مستقل أعمل على تطويره وتوسيع خدماته وربطه ضمن منظومة مشاريعي.' },
+      { number: '03', name: 'طلبي', type: 'منصة الطلبات والتوصيل', description: 'منصة لتنظيم الطلبات وخدمات التوصيل، مع العمل على تكاملها مع وسيطي لتقديم تجربة مترابطة.' },
+    ],
+  },
+  en: {
+    eyebrow: 'SELECTED WORK',
+    heading: 'My Projects',
+    intro: 'Digital ideas I am shaping into practical platforms and experiences.',
+    projects: [
+      { number: '01', name: 'Waseeti', type: 'Digital brokerage marketplace', description: 'Connects customers with independent brokers to request products from local and global stores, receive offers, and compare quotes.' },
+      { number: '02', name: 'Taqa', type: 'Digital platform', description: 'An independent digital project that I am developing and expanding as part of my platform ecosystem.' },
+      { number: '03', name: 'Talabi', type: 'Orders & delivery platform', description: 'A platform focused on organizing orders and delivery services, with planned integration into the Waseeti ecosystem.' },
+    ],
+  },
+  he: {
+    eyebrow: 'העבודות והפלטפורמות שלי',
+    heading: 'הפרויקטים שלי',
+    intro: 'רעיונות דיגיטליים שאני הופך לפלטפורמות ולחוויות מעשיות.',
+    projects: [
+      { number: '01', name: 'Waseeti', type: 'זירת תיווך דיגיטלית', description: 'מחברת לקוחות עם מתווכים עצמאיים להזמנת מוצרים מחנויות מקומיות ובינלאומיות ולהשוואת הצעות מחיר.' },
+      { number: '02', name: 'Taqa', type: 'פלטפורמה דיגיטלית', description: 'פרויקט דיגיטלי עצמאי שנמצא בפיתוח ובהרחבה כחלק ממערכת הפלטפורמות שלי.' },
+      { number: '03', name: 'Talabi', type: 'פלטפורמת הזמנות ומשלוחים', description: 'פלטפורמה לארגון הזמנות ושירותי משלוחים, עם תכנון לשילוב במערכת Waseeti.' },
+    ],
+  },
+};
+
+export default function FeaturedProjectsSection() {
+  const { language, isRTL } = useLanguage();
+  const t = copy[language];
+
+  return (
+    <section
+      id="my-projects"
+      dir={isRTL ? 'rtl' : 'ltr'}
+      className="relative z-[1] bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-8 md:px-12 py-20 sm:py-24 md:py-32"
+    >
+      <div className="max-w-6xl mx-auto">
+        <FadeIn delay={0} y={32} duration={0.75}>
+          <div className="text-center mb-12 sm:mb-16 md:mb-20">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/15 px-4 py-2 text-[11px] sm:text-xs tracking-[0.18em] text-[#D7E2EA]/60 mb-5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B45CFF]" />
+              {t.eyebrow}
+            </span>
+            <h2 className="hero-heading font-black tracking-tight text-white" style={{ fontSize: 'clamp(2.7rem, 9vw, 7rem)', lineHeight: 1.08 }}>
+              {t.heading}
+            </h2>
+            <p className="mt-4 text-sm sm:text-base md:text-lg text-[#D7E2EA]/60 max-w-2xl mx-auto leading-relaxed">
+              {t.intro}
+            </p>
+          </div>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          {t.projects.map((project, index) => (
+            <FadeIn key={project.number} delay={index * 0.1} y={28} duration={0.7}>
+              <article className="group h-full min-h-[245px] sm:min-h-[280px] rounded-[26px] sm:rounded-[32px] border border-white/10 bg-gradient-to-br from-[#17131E] via-[#111116] to-[#101010] p-6 sm:p-7 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-[#B45CFF]/50 hover:shadow-[0_18px_55px_rgba(150,55,220,0.12)]">
+                <div className="flex items-center justify-between mb-9">
+                  <span className="text-sm font-bold tracking-[0.2em] text-[#B45CFF]">{project.number}</span>
+                  <span className="h-10 w-10 rounded-full border border-white/10 flex items-center justify-center text-white/50 group-hover:text-white group-hover:border-[#B45CFF]/60 transition-colors">↗</span>
+                </div>
+                <div className="mt-auto">
+                  <p className="text-xs sm:text-sm font-semibold text-[#B45CFF] mb-2">{project.type}</p>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-3">{project.name}</h3>
+                  <p className="text-sm sm:text-[15px] leading-7 text-[#D7E2EA]/65">{project.description}</p>
+                </div>
+                <div className="mt-6 h-px w-full bg-gradient-to-r from-[#B45CFF]/60 to-transparent" />
+              </article>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
