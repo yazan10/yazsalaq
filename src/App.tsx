@@ -2,6 +2,7 @@ import { useState } from 'react';
 import HeroSection from './components/HeroSection';
 import MarqueeSection from './components/MarqueeSection';
 import AboutSection from './components/AboutSection';
+import FeaturedProjectsSection from './components/FeaturedProjectsSection';
 import ServicesSection from './components/ServicesSection';
 import ProjectsSection, { ProjectItemData } from './components/ProjectsSection';
 import FaceRecognitionSection from './components/FaceRecognitionSection';
@@ -39,16 +40,19 @@ function PortfolioApp() {
       {/* 3. About Section */}
       <AboutSection onContactClick={() => setIsContactOpen(true)} />
 
-      {/* 4. Services Section */}
+      {/* 4. Featured Projects: Waseeti, Taqa and Talabi */}
+      <FeaturedProjectsSection />
+
+      {/* 5. Services Section */}
       <ServicesSection />
 
-      {/* 5. Projects Section */}
+      {/* 6. Existing detailed projects showcase */}
       <ProjectsSection onOpenProject={(proj) => setSelectedProject(proj)} />
 
-      {/* 6. Face Recognition Technological Section */}
+      {/* 7. Face Recognition Technological Section */}
       <FaceRecognitionSection />
 
-      {/* 7. Footer Section with full social channels & contacts */}
+      {/* 8. Footer Section with full social channels & contacts */}
       <FooterSection onContactClick={() => setIsContactOpen(true)} />
 
       {/* Contact Modal */}
