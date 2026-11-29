@@ -33,7 +33,7 @@ export default function HeroSection({ onContactClick, onNavigate }: HeroSectionP
   };
 
   return (
-    <section className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-x-clip bg-[#0C0C0C]">
+    <section className="relative min-h-[100dvh] w-full flex flex-col justify-start md:justify-between overflow-x-clip bg-[#0C0C0C]">
       {/* Top Navbar */}
       <FadeIn
         delay={0}
@@ -68,7 +68,7 @@ export default function HeroSection({ onContactClick, onNavigate }: HeroSectionP
       </FadeIn>
 
       {/* Hero Heading (Yazan Greeting) - positioned in FRONT of the 3D character */}
-      <div className="w-full overflow-hidden flex flex-col items-center justify-center relative z-10 pointer-events-none px-3 sm:px-4 py-2 sm:py-4 mt-6 sm:mt-8 md:my-auto">
+      <div className="w-full overflow-hidden flex flex-col items-center justify-center relative z-10 pointer-events-none px-3 sm:px-4 py-2 sm:py-4 mt-3 sm:mt-5 md:my-auto">
         <FadeIn delay={0.15} y={40} duration={0.8} className="w-full text-center">
           {/* Identity Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-[#D7E2EA] font-semibold mb-3 sm:mb-4 pointer-events-auto">
@@ -109,7 +109,7 @@ export default function HeroSection({ onContactClick, onNavigate }: HeroSectionP
       </div>
 
       {/* Bottom Bar */}
-      <div className="w-full px-3 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 sm:gap-4 relative z-20">
+      <div className="w-full mt-auto px-3 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 sm:gap-4 relative z-20">
         {/* Subtitle text */}
         <FadeIn delay={0.35} y={20} duration={0.7} className="max-w-[280px] sm:max-w-[320px] md:max-w-[420px]">
           <p
