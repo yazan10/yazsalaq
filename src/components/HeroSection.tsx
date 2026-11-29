@@ -68,7 +68,7 @@ export default function HeroSection({ onContactClick, onNavigate }: HeroSectionP
       </FadeIn>
 
       {/* Hero Heading (Yazan Greeting) - positioned in FRONT of the 3D character */}
-      <div className="w-full overflow-hidden flex flex-col items-center justify-center relative z-10 pointer-events-none px-3 sm:px-4 py-4 sm:py-6 my-auto">
+      <div className="w-full overflow-hidden flex flex-col items-center justify-center relative z-10 pointer-events-none px-3 sm:px-4 py-2 sm:py-4 mt-6 sm:mt-8 md:my-auto">
         <FadeIn delay={0.15} y={40} duration={0.8} className="w-full text-center">
           {/* Identity Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-[#D7E2EA] font-semibold mb-3 sm:mb-4 pointer-events-auto">
